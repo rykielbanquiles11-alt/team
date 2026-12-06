@@ -2,256 +2,860 @@
 <!DOCTYPE html>
 <html>
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SDIHS - Learning Website</title>
+
 <style>
 
+/* GENERAL */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #FAF9F3;
+}
+
+/* HEADER */
+
 header, footer {
-background: #F5F0E6;
-color: #234B3A; 
-text-align: center; 
-padding:15px;}
+    background: #F5F0E6;
+    color: #234B3A;
+    text-align: center;
+    padding: 15px;
+}
+
+/* MAIN CONTAINER */
 
 .container {
-flex: 1;
-display: flex;
-height: 100%;}
+    display: flex;
+    min-height: 400px;
+}
+
+/* SIDEBAR */
 
 nav.sidebar {
-width: 150px;
-background: #EDE6D6;
-padding: 20px;
-box-shadow: 20px 0 5px rgba(0,0,0,.1);}
+    width: 190px;
+    flex-shrink: 0;
+    background: #EDE6D6;
+    padding: 20px;
+    box-shadow: 5px 0 5px rgba(0,0,0,.1);
+}
 
 nav.sidebar ul {
-list-style:none;
-padding: 0;}
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
 
 nav.sidebar li {
-margin-bottom:12px;
-float: none;}
+    margin-bottom: 12px;
+}
 
-nav.sidebar a {
-display: block;
-text-decoration: none;
-color: #234B3A;
-font-weight: bold;
-cursor: pointer;}
+nav.sidebar button {
+    display: block;
+    width: 100%;
+    background: none;
+    border: none;
+    text-align: left;
+    color: #234B3A;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 8px;
+    font-size: 14px;
+}
 
+nav.sidebar button:hover {
+    background: #A3B18A;
+}
 
-ul {
-    list-style-type: none;
+/* TOP NAVIGATION */
+
+.main-nav {
+    background: #A3B18A;
+    width: 100%;
+}
+
+.main-nav ul {
+    list-style: none;
     margin: 0;
     padding: 0;
-    overflow: hidden;
-    background-color:#A3B18A;
+    display: flex;
+    flex-wrap: wrap;
 }
 
-li {
-    float: left;
+.main-nav li {
+    position: relative;
 }
 
-li a, .dropbtn {
-    display: inline-block;
+.main-nav button {
+    display: block;
     color: #FFFFFF;
     text-align: center;
-    padding: 14px 16px;
-    text-decoration: none;
+    padding: 14px 20px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-family: Georgia, serif;
+    font-size: 18px;
 }
 
-li a:hover, .dropdown:hover .dropbtn {
-    background-color: #344E41;
+.main-nav button:hover {
+    background: #344E41;
 }
+
+/* DROPDOWN */
 
 .dropdown-content {
     display: none;
     position: absolute;
-    background-color: #344E41;
-    min-width: 160px;
+    background: #344E41;
+    min-width: 200px;
+    max-height: 350px;
+    overflow-y: auto;
+    z-index: 1000;
 }
 
-.dropdown-content a {
-    color: #FFFFFF;
-    padding: 12px 16px;
-    text-decoration: none;
+.dropdown-content button {
     display: block;
+    width: 100%;
     text-align: left;
+    font-size: 15px;
+    padding: 12px 16px;
 }
 
-.dropdown-content a:hover {
-    background-color: #344E41;
+.dropdown-content button:hover {
+    background: #A3B18A;
 }
 
-.dropdown:hover .dropdown-content {
+.dropdown:hover .dropdown-content,
+.dropdown:focus-within .dropdown-content {
     display: block;
 }
 
+/* MAIN CONTENT */
 
 main#content {
-flex: 1;
-padding: 20px;
-background: #FAF9F3;
-overflow-y: auto;}
+    flex: 1;
+    padding: 25px;
+    background: #FAF9F3;
+    overflow-y: auto;
+    min-width: 0;
+    line-height: 1.6;
+}
+
+main#content h2 {
+    color: #234B3A;
+}
+
+main#content h3 {
+    color: #344E41;
+    margin-top: 25px;
+}
+
+main#content li {
+    margin-bottom: 8px;
+}
+
+/* FOOTER */
+
+footer {
+    margin-top: 0;
+}
+
+/* QUIZ DESIGN */
+
+.question {
+    background: #EDE6D6;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 5px;
+}
+
+.question label {
+    display: inline-block;
+    padding: 5px;
+    cursor: pointer;
+}
+
+.question label:hover {
+    background: #A3B18A;
+}
+
+.question input {
+    cursor: pointer;
+}
+
+.quiz-button {
+    background: #344E41;
+    color: white;
+    padding: 12px 22px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    margin: 5px;
+    border-radius: 3px;
+}
+
+.reset-button {
+    background: #A3B18A;
+    color: white;
+    padding: 12px 22px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    margin: 5px;
+    border-radius: 3px;
+}
+
+.quiz-button:hover,
+.reset-button:hover {
+    opacity: 0.8;
+}
+
+#quizResult {
+    background: #EDE6D6;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 5px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    .container {
+        flex-direction: column;
+    }
+
+    nav.sidebar {
+        width: 100%;
+    }
+
+    .main-nav ul {
+        flex-wrap: wrap;
+    }
+
+    .main-nav button {
+        font-size: 15px;
+        padding: 12px;
+    }
+
+    .dropdown-content {
+        max-height: 300px;
+    }
+
+    main#content {
+        padding: 15px;
+    }
+}
 
 </style>
 </head>
-<body>
-<header>
 
-<h2>SDIHS</h2>
-<h3>Santo Domingo Integrated Highschool</h3>
-<p>Brgy.Santo Domingo, Integrated Highschool</p>
+<body>
+
+<!-- HEADER -->
+
+<header>
+    <h2>SDIHS</h2>
+    <h3>Santo Domingo Integrated Highschool</h3>
+    <p>Brgy. Santo Domingo, Integrated Highschool</p>
 </header>
 
 
+<!-- TOP NAVIGATION -->
+
+<nav class="main-nav">
 <ul>
 
-    <li><a href="http://127.0.0.1:26000/main/0/storage/emulated/0/nav.html">Home</a></li>
+    <li>
+        <button onclick="loadPage('Home')">Home</button>
+    </li>
 
-<li><a href="#">Term 1</a></li>
+    <li>
+        <button onclick="loadPage('Guide')">Guide</button>
+    </li>
 
+    <li>
+        <button onclick="loadPage('Content')">Content</button>
+    </li>
+
+    <li>
+        <button onclick="loadPage('Information')">Information</button>
+    </li>
+
+    <!-- ACTIVITIES DROPDOWN -->
 
     <li class="dropdown">
 
-        <a href="javascript:void(0)" 
+        <button type="button">Activities ▼</button>
 
-class="dropbtn">Term 2</a>
+        <div class="dropdown-content">
 
-<div class="dropdown-content">
+            <button onclick="loadPage('Activity1')">
+                Identify the Art Trends
+            </button>
 
-<a href="http://127.0.0.1:26000/main/0/storage/emulated/0/Activity1.html">Working With Elements</a>
-<a href="http://127.0.0.1:26000/main/0/storage/emulated/0/Act2.html">Working With Attributes</a> 
+            <button onclick="loadPage('Activity2')">
+                My Creative Skills
+            </button>
 
-<a href="http://127.0.0.1:26000/main/0/storage/emulated/0/Act3.html">Pictures/Images</a>
+            <button onclick="loadPage('Activity3')">
+                Art Tools Identification
+            </button>
 
-<a href="http://127.0.0.1:26000/main/0/storage/emulated/0/activity%203.html">Pictures/Images</a>
+            <button onclick="loadPage('Activity4')">
+                Choose the Right Tool
+            </button>
 
-<a href="http://127.0.0.1:26000/main/0/storage/emulated/0/act4.html"> Borders</a>
+            <button onclick="loadPage('Activity5')">
+                Explore Visual Arts Careers
+            </button>
 
-<a href="http://127.0.0.1:26000/main/0/storage/emulated/0/Act5%266.html"> Links</a> 
+            <button onclick="loadPage('Activity6')">
+                Design Your Own Business
+            </button>
 
-<a href="http://127.0.0.1:26000/main/0/storage/emulated/0/Act5%266.html"> Buttons </a>
+            <button onclick="loadPage('Activity7')">
+                Traditional vs Digital Art
+            </button>
 
-<a href="http://127.0.0.1:26000/main/0/storage/emulated/0/list.html"> Lists</a> 
+            <button onclick="loadPage('Activity8')">
+                Art Career Poster
+            </button>
 
-<a href="http://127.0.0.1:26000/main/0/storage/emulated/0/Activity%208.html"> Table</a> 
- 
-<a href="http://127.0.0.1:26000/main/0/storage/emulated/0/act9.html"> Alignment</a>
-  
-<a href="http://127.0.0.1:26000/main/0/storage/emulated/0/act10.html"> Transition</a>    
+            <button onclick="loadPage('Activity9')">
+                My Visual Arts Inspiration
+            </button>
 
-<a href="http://127.0.0.1:26000/main/0/storage/emulated/0/act11.html">Animation</a>   
-
-<a href="">Kalakalan</a>   
-
-<a href="http://127.0.0.1:26000/main/0/storage/emulated/0/performance.html">Performance Task</a>   
-
-
+            <button onclick="loadPage('Activity10')">
+                My Own Visual Artwork
+            </button>
 
         </div>
+
     </li>
 
-    
+    <li>
+        <button onclick="loadPage('Assessments')">
+            Assessments
+        </button>
+    </li>
 
-    <ul>
+    <li>
+        <button onclick="loadPage('Enrichment')">
+            Enrichment Activities
+        </button>
+    </li>
 
-    <li><a href="http://127.0.0.1:26000/main/0/storage/emulated/0/nav.html">Term 3</a></li>
+    <!-- ABOUT US DROPDOWN -->
 
-    <li><a href="https://www.facebook.com/share/1CJRLJB9sC/">About</a></li>
-</ul>
+    <li class="dropdown">
 
-<div class="container">
-<nav class="sidebar">
-<ul>
-    <li><a onclick="loadContent('Mission')">Mission</a></li>
-   <li><a onclick="loadContent('Vision')">Vision</a></li>
-   <li><a onclick="loadContent('Core')">Core Values</a></li>
-   <li><a onclick="loadContent('Philo')">Philosophy</a></li>
+        <button type="button">About Us ▼</button>
+
+        <div class="dropdown-content">
+
+            <button onclick="loadPage('Member1')">
+                Banquiles, Rykiel
+            </button>
+
+            <button onclick="loadPage('Member2')">
+                Sarmiento, Jannah
+            </button>
+
+            <button onclick="loadPage('Member3')">
+                Parra, Sofia Nicole
+            </button>
+
+            <button onclick="loadPage('Member4')">
+                Maala, Samantha
+            </button>
+
+        </div>
+
+    </li>
+
 </ul>
 </nav>
 
-<main id="content">
-<h2>Welcome SDIHS!</h2>
-<p>Batang Santo Likas na mabait, matalino, at aktibo!<br><br>
-School for talented students.<br><br>10-Halcon</p>
-</main>
+
+<!-- SIDEBAR AND MAIN CONTENT -->
+
+<div class="container">
+
+    <nav class="sidebar">
+
+        <ul>
+
+            <li>
+                <button onclick="loadPage('Performance')">
+                    Performance Standard
+                </button>
+            </li>
+
+            <li>
+                <button onclick="loadPage('Standard')">
+                    Content Standard
+                </button>
+            </li>
+
+            <li>
+                <button onclick="loadPage('Competencies')">
+                    Learning Competencies
+                </button>
+            </li>
+
+            <li>
+                <button onclick="loadPage('References')">
+                    References
+                </button>
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+    <!-- MAIN CONTENT AREA -->
+
+    <main id="content">
+
+        <h2>Welcome Grade 9 & 10 Learners!</h2>
+
+        <p>Information and Communications Technology</p>
+
+        <p>Technology and Livelihood Education</p>
+
+        <p>Visual Arts</p>
+
+        <p>Explore our lessons, activities, and learning materials!</p>
+
+    </main>
+
 </div>
 
 
+<!-- FOOTER -->
 
 <footer>
-<p>&copy; Batang Santo Likas na mabait at aktibo! Rykiel Banquiles-10-Halcon</p>
+    <p>&copy; Batang Santo Likas na mabait at aktibo! - 10-Halcon</p>
 </footer>
 
+
+<!-- JAVASCRIPT -->
+
 <script>
-function loadContent(page) {const content = document.getElementById('content');
 
-if(page === 'Mission') {
-content.innerHTML = 
-`<h2>Mission</h2>
-<p> To protect and promote the
-right of
-every Filipino to quality,
-equitable,
-culture-based, and complete basic
-education where
-Students learn in a
-child-friendly,
-gender sensitive, safe and
-motivating environment
-Teachers facilitate learning and
-constantly nurture every learner
-Administrators and staff, as
-stewards of the institution,
-ensure an enabling and supportive
-environment for effective learning
-to happen
-Family, community and other
-stake holders are actively engaged
-and share responsibility for
-developing lifelong learners.</p>`;
-}
+/* PAGE CONTENT */
 
-else if (page === 'Vision') {
-content.innerHTML = 
-`<h2>Vision</h2>
-<p>We dream of Filipinos
-who passionately love their
-country
-and whose competencies and
-values
-enable them to realize their full
-potential
-and contribute meaningfully to
-building the nation.
-As a learner-centered public
-institution,
-the Department of Education
-continuously improves itself
-to better serve its stakeholders. </p>`; }
+function loadPage(page) {
 
-else if (page === 'Core') {content.innerHTML = 
-`<h2>Core Values</h2>
-<p>Maka-Diyos</p>
-<p>Makatao</p>
-<p>Makakalikasan</p>
-<p>Makabansa</p>`; }
+const content = document.getElementById('content');
 
+const pages = {
 
-else if (page === 'Philo') {content.innerHTML = 
-`<h2>Philosophy</h2>
-<p> The philosophies shape the principles that guide teaching and learning in the Philippines' education system.
-Perennialism
-Progressivism
-Reconstructionism
-Existentialism
-Pragmatism
-Rationalism
-Utilitarianism
-Empiricism</p>`;
-}
-}
-</script>
+/* HOME */
 
+Home: `
+    <h2>Welcome Grade 9 & 10 Learners!</h2>
 
+    <p>Welcome to our learning website!</p>
 
-</body>
-</html>
+    <p>This website provides learning materials and activities
+    about Information and Communications Technology,
+    Technology and Livelihood Education, and Visual Arts.</p>
+
+    <p>Explore our lessons, activities, assessments, and
+    additional learning resources.</p>
+`,
+
+/* GUIDE */
+
+Guide: `
+    <h2>Website Guide</h2>
+
+    <p>Welcome to our learning website! This website contains
+    different learning materials and activities.</p>
+
+    <h3>How to Use This Website</h3>
+
+    <ol>
+        <li>Click Home to return to the welcome page.</li>
+        <li>Click Guide to learn how to navigate the website.</li>
+        <li>Click Content to explore the Visual Arts lessons.</li>
+        <li>Open Activities to view the different learning tasks.</li>
+        <li>Click Assessments to answer the online quiz.</li>
+        <li>Open Enrichment Activities to explore additional tasks.</li>
+        <li>Click About Us to learn about the website members.</li>
+    </ol>
+`,
+
+/* CONTENT */
+
+Content: `
+    <h2>Introduction to Visual Arts Sector!</h2>
+
+    <h3>1. Current Trends in Visual Arts</h3>
+
+    <p>Visual arts continue to change as technology and creativity
+    develop. Artists use traditional and modern methods to express
+    their ideas and share their work with others.</p>
+
+    <p><b>Some Current Trends Include:</b></p>
+
+    <ul>
+        <li><b>Digital Art</b> - Creating artworks using computers,
+        tablets, and digital drawing applications.</li>
+
+        <li><b>3D Art and Animation</b> - Making three-dimensional
+        objects, characters, and moving images.</li>
+
+        <li><b>Minimalist Art</b> - Using simple shapes, colors,
+        and designs to communicate ideas.</li>
+
+        <li><b>Mixed Media Art</b> - Combining different materials
+        and techniques in one artwork.</li>
+
+        <li><b>Eco-Friendly Art</b> - Creating artworks using
+        recycled and environmentally friendly materials.</li>
+    </ul>
+
+    <h3>2. Skills Needed in the Visual Arts Sector</h3>
+
+    <p>People working in the visual arts sector need different
+    skills to create meaningful and attractive artworks.
+    These skills help them improve their creativity and become
+    better artists.</p>
+
+    <p><b>Important Skills Include:</b></p>
+
+    <ul>
+        <li><b>Creativity</b> - Thinking of original ideas and
+        creating unique designs.</li>
+
+        <li><b>Drawing Skills</b> - Understanding shapes, lines,
+        proportions, and details.</li>
+
+        <li><b>Color Knowledge</b> - Knowing how to combine and
+        use colors effectively.</li>
+
+        <li><b>Communication</b> - Sharing ideas and understanding
+        what clients or audiences need.</li>
+
+        <li><b>Problem-Solving</b> - Finding ways to improve an
+        artwork and overcome design challenges.</li>
+
+        <li><b>Time Management</b> - Finishing projects within
+        the given time.</li>
+
+        <li><b>Digital Skills</b> - Using digital tools and
+        applications to create and edit artworks.</li>
+    </ul>
+
+    <h3>3. Tools and Equipment</h3>
+
+    <p>Artists use different tools and equipment depending on
+    the type of artwork they want to create. These materials
+    help them draw, paint, design, edit, and produce creative works.</p>
+
+    <p><b>Traditional Art Tools:</b></p>
+
+    <ul>
+        <li><b>Pencils</b> - Used for sketching and drawing.</li>
+        <li><b>Erasers</b> - Used to remove unwanted pencil marks.</li>
+        <li><b>Paintbrushes</b> - Used to apply paint to different surfaces.</li>
+        <li><b>Paints</b> - Used to add colors to artworks.</li>
+        <li><b>Rulers</b> - Used to create straight lines and accurate measurements.</li>
+        <li><b>Canvas and Paper</b> - Surfaces where artists create their work.</li>
+    </ul>
+
+    <p><b>Digital Art Tools:</b></p>
+
+    <ul>
+        <li><b>Computer or Laptop</b> - Used for digital designing and editing.</li>
+        <li><b>Graphics Tablet</b> - Allows artists to draw digitally using a stylus.</li>
+        <li><b>Stylus Pen</b> - Used for drawing on digital screens.</li>
+        <li><b>Digital Art Software</b> - Applications used to create and edit digital artworks.</li>
+        <li><b>Camera</b> - Used to capture photographs for artistic projects.</li>
+    </ul>
+
+    <h3>4. Career and Business Opportunities in Visual Arts</h3>
+
+    <p>The visual arts sector offers different career paths and
+    business opportunities for creative individuals. People can
+    use their artistic skills to work for companies or establish
+    their own businesses.</p>
+
+    <p><b>Career Opportunities:</b></p>
+
+    <ul>
+        <li><b>Graphic Designer</b> - Creates logos, posters,
+        advertisements, and other visual designs.</li>
+
+        <li><b>Illustrator</b> - Creates drawings and illustrations
+        for books, magazines, and other projects.</li>
+
+        <li><b>Photographer</b> - Captures photographs for events,
+        advertisements, and publications.</li>
+
+        <li><b>Animator</b> - Creates moving images and animated characters.</li>
+
+        <li><b>Painter</b> - Produces artworks using different painting techniques.</li>
+
+        <li><b>Interior Designer</b> - Plans and designs indoor spaces.</li>
+
+        <li><b>Video Editor</b> - Edits videos for entertainment,
+        education, and advertising.</li>
+    </ul>
+
+    <p><b>Business Opportunities:</b></p>
+
+    <ul>
+        <li>Starting a customized shirt and merchandise business.</li>
+        <li>Selling handmade crafts and paintings.</li>
+        <li>Offering graphic design services.</li>
+        <li>Starting a photography business.</li>
+        <li>Selling digital illustrations and art commissions.</li>
+        <li>Creating personalized invitations, posters, and logos.</li>
+    </ul>
+
+    <h3>Importance of the Visual Arts Sector</h3>
+
+    <p>The visual arts sector allows people to express their
+    creativity, communicate ideas, and develop useful skills.
+    It also provides opportunities for employment,
+    entrepreneurship, and cultural appreciation.</p>
+`,
+
+/* INFORMATION */
+
+Information: `
+    <h2>School Information</h2>
+
+    <h3>SDIHS</h3>
+
+    <p><b>Santo Domingo Integrated Highschool</b></p>
+
+    <p>Brgy. Santo Domingo</p>
+
+    <p>This website serves as a learning platform for Grade 9
+    and Grade 10 learners.</p>
+`,
+
+/* PERFORMANCE STANDARD */
+
+Performance: `
+    <h2>Performance Standard</h2>
+
+    <p>The learners apply the design principles and drawing
+    techniques to draw a human face through simple
+    drawings-based animation.</p>
+`,
+
+/* CONTENT STANDARD */
+
+Standard: `
+    <h2>Content Standard</h2>
+
+    <p>Demonstrate an understanding of the current trends,
+    skills, tools, and equipment, career and business
+    opportunities in visual arts sector.</p>
+`,
+
+/* LEARNING COMPETENCIES */
+
+Competencies: `
+    <h2>Learning Competencies</h2>
+
+    <p>1. Discuss current trends, skills, tools, and equipment,
+    career and business opportunities in visual arts sector.</p>
+`,
+
+/* REFERENCES */
+
+References: `
+    <h2>References</h2>
+
+    <p>The following educational resources provide background
+    information for the lessons about the Visual Arts Sector.</p>
+
+    <h3>Current Trends in Visual Arts</h3>
+
+    <ul>
+        <li>Monash University. (n.d.). Fine Art and Curatorial
+        Practice: Multimedia and Digital Arts.</li>
+
+        <li>Ortiz-Ospino, L., González-Sarmiento, E., and
+        Roa-Perez, J. (2025). Technology trends in the creative
+        and cultural industries sector: A systematic literature review.</li>
+    </ul>
+
+    <h3>Skills Needed in the Visual Arts Sector</h3>
+
+    <ul>
+        <li>National Art Education Association. (n.d.).
+        Navigating Digital Art.</li>
+
+        <li>Blanco-García, Y., Serrano, R. M., and Casanova, O.
+        (2025). Toward a transversal education model:
+        A review of digital and artistic-musical competencies.</li>
+    </ul>
+
+    <h3>Tools and Equipment</h3>
+
+    <ul>
+        <li>National Endowment for the Arts. (2021).
+        Tech as Art: Supporting Artists Who Use Technology
+        as a Creative Medium.</li>
+
+        <li>ASCCC Open Educational Resources Initiative.
+        Educational resources about digital media.</li>
+    </ul>
+
+    <h3>Career and Business Opportunities</h3>
+
+    <ul>
+        <li>U.S. Bureau of Labor Statistics.
+        Occupational Outlook Handbook: Arts and Design Occupations.</li>
+
+        <li>National Endowment for the Arts. (2021).
+        Tech as Art: Supporting Artists Who Use Technology
+        as a Creative Medium.</li>
+    </ul>
+
+    <p>These resources support the general topics discussed
+    in the lessons, including visual arts, digital tools,
+    artistic skills, and professional opportunities.</p>
+`,
+
+/* ACTIVITY 1 */
+
+Activity1: `
+    <h2>Activity 1: Identify the Art Trends</h2>
+
+    <p><b>Topic:</b> Current Trends in Visual Arts</p>
+
+    <p><b>Instructions:</b> Read each description and identify
+    the visual arts trend being described.</p>
+
+    <ol>
+        <li>Creating illustrations using a tablet and digital drawing application.</li>
+        <li>Combining recycled paper, paint, and fabric in one artwork.</li>
+        <li>Creating simple designs using limited colors and shapes.</li>
+        <li>Making three-dimensional animated characters.</li>
+        <li>Using old materials to create an environmentally friendly artwork.</li>
+    </ol>
+
+    <p><b>Choose from:</b> Digital Art, Mixed Media Art,
+    Minimalist Art, 3D Art and Animation, and Eco-Friendly Art.</p>
+`,
+
+/* ACTIVITY 2 */
+
+Activity2: `
+    <h2>Activity 2: My Creative Skills</h2>
+
+    <p><b>Topic:</b> Skills Needed in the Visual Arts Sector</p>
+
+    <p><b>Instructions:</b> List five skills that you think
+    are important for becoming a successful artist.</p>
+
+    <p>For each skill, write one sentence explaining how it
+    can help an artist.</p>
+
+    <p><b>Output:</b> A short list of five skills with explanations.</p>
+`,
+
+/* ACTIVITY 3 */
+
+Activity3: `
+    <h2>Activity 3: Art Tools Identification</h2>
+
+    <p><b>Topic:</b> Tools and Equipment</p>
+
+    <p><b>Instructions:</b> Identify five traditional art tools
+    and five digital art tools.</p>
+
+    <p>Write their names and explain the purpose of each tool.</p>
+
+    <p><b>Output:</b> A list of ten art tools and their uses.</p>
+`,
+
+/* ACTIVITY 4 */
+
+Activity4: `
+    <h2>Activity 4: Choose the Right Tool</h2>
+
+    <p><b>Topic:</b> Tools and Equipment</p>
+
+    <p><b>Instructions:</b> Identify the most appropriate tool
+    for each task.</p>
+
+    <ol>
+        <li>Drawing a sketch on paper.</li>
+        <li>Creating a digital illustration.</li>
+        <li>Painting a landscape on canvas.</li>
+        <li>Measuring a straight line.</li>
+        <li>Capturing pictures of an event.</li>
+    </ol>
+
+    <p>Explain why you chose each tool.</p>
+`,
+
+/* ACTIVITY 5 */
+
+Activity5: `
+    <h2>Activity 5: Explore Visual Arts Careers</h2>
+
+    <p><b>Topic:</b> Career Opportunities</p>
+
+    <p><b>Instructions:</b> Choose three careers in the visual
+    arts sector.</p>
+
+    <p>For each career, provide:</p>
+
+    <ol>
+        <li>Name of the career.</li>
+        <li>Description of the job.</li>
+        <li>Skills needed.</li>
+        <li>Tools or equipment used.</li>
+    </ol>
+`,
+
+/* ACTIVITY 6 */
+
+Activity6: `
+    <h2>Activity 6: Design Your Own Business</h2>
+
+    <p><b>Topic:</b> Business Opportunities</p>
+
+    <p><b>Instructions:</b> Imagine that you are going to start
+    your own visual arts business.</p>
+
+    <p>Answer the following:</p>
+
+    <ol>
+        <li>What is the name of your business?</li>
+        <li>What products or services will you offer?</li>
+        <li>Who are your target customers?</li>
+        <li>What art skills and tools will you need?</li>
+        <li>How will you promote your business?</li>
+    </ol>
+`,
+
+/* ACTIVITY 7 */
+
+Activity7: `
+    <h2>Activity 7: Compare Traditional and Digital Art</h2>
+
+    <p><b>Topic:</b> Current Trends and Tools</p>
+
+    <p><b>Instructions:</b> Compare traditional art and digital art.</p>
+
+    <p>Write at least three differences and two simil
